@@ -1,0 +1,26 @@
+# Config file for application settings
+model_type: "baseline"  # Options: baseline, transformer, ensemble
+model_path: "models/baseline"
+mlflow_tracking_uri: "file:///./mlruns"
+mlflow_experiment_name: "resume_scorer"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  rate_limit: 100  # requests per minute
+
+database:
+  type: "sqlite"  # Options: sqlite, postgresql
+  sqlite_path: "data/scores.db"
+  postgresql_url: "postgresql://user:pass@localhost/resume_scorer"
+
+cache:
+  enabled: true
+  redis_url: "redis://localhost:6379"
+  ttl: 3600  # seconds
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
